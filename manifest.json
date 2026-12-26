@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "version": "2.0",
+  "name": "FocusLens AI",
+  "description": "Read the current page or selected text in TL;DR, ADHD Focus or Dyslexia Comfort. Works locally.",
+  "permissions": ["activeTab", "scripting", "contextMenus"],
+  "background": { "service_worker": "worker.js" },
+  "action": { "default_title": "Read this page with FocusLens" }
+}

@@ -1,0 +1,147 @@
+dialog {
+  box-sizing: border-box;
+  background: #faf9f5;
+  color: #232923;
+  border: none;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  font:
+    16px/1.55 FocusLensLexend,
+    sans-serif;
+  overflow: hidden;
+  color-scheme: light;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop {
+  background: #faf9f5;
+}
+header,
+main {
+  padding: 16px max(5vw, calc((100vw - 820px) / 2));
+}
+header {
+  border-bottom: 1px solid #dedcd2;
+  background: #fffefa;
+  overflow: auto;
+  max-height: 48vh;
+  flex: none;
+}
+header div,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+strong,
+small {
+  margin-right: auto;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+button {
+  font:
+    500 15px FocusLensLexend,
+    sans-serif;
+  background: transparent;
+  color: #234843;
+  border: 1px solid #cccac0;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover {
+  background: #e2eee8;
+}
+button[aria-pressed="true"] {
+  background: #185447;
+  color: white;
+  border-color: #185447;
+}
+nav {
+  margin-top: 14px;
+}
+header p,
+small,
+footer {
+  font-size: 14px;
+  color: #52594f;
+}
+header p {
+  margin: 10px 0;
+}
+main {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: auto;
+}
+h1 {
+  font-size: clamp(23px, 3vw, 35px);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+main {
+  overflow-wrap: anywhere;
+}
+article {
+  font-size: 20px;
+  line-height: 1.8;
+}
+li {
+  margin-bottom: 20px;
+}
+li::marker {
+  color: #963b22;
+}
+article p:hover,
+li:hover {
+  background: #fff0b5;
+}
+mark {
+  background: #c7eddf;
+  color: #142f2b;
+}
+.comfort {
+  background: #fff3d9;
+}
+.comfort article {
+  font-family: FocusLensOpenDyslexic, sans-serif;
+  letter-spacing: 0.055em;
+  word-spacing: 0.14em;
+  line-height: 2.1;
+}
+footer {
+  margin: 38px 0 24px;
+  padding: 20px 0;
+  border-top: 1px solid #cccac0;
+}
+footer button {
+  display: block;
+  margin-top: 10px;
+}
+@media (max-width: 560px) {
+  button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  header p,
+  small {
+    font-size: 12px;
+  }
+  nav button {
+    flex: 1;
+  }
+  header {
+    padding-block: 10px;
+  }
+}
