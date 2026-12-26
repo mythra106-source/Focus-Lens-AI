@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FocusLens AI · Reading studio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f7fb;
+        color: #20243e;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        --v: #5a44c5;
+        --line: #dedfeb;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      nav,
+      main {
+        width: min(1120px, 92%);
+        margin: auto;
+      }
+      nav,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      nav {
+        height: 76px;
+      }
+      strong {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 21px;
+        letter-spacing: -0.8px;
+      }
+      em {
+        color: var(--v);
+        font-style: normal;
+      }
+      small,
+      button,
+      summary {
+        font: 600 14px system-ui;
+        color: #555b74;
+      }
+      button,
+      summary,
+      label {
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: 0;
+        color: var(--v);
+        padding: 8px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 46px);
+        letter-spacing: -2px;
+        margin: 38px 0 0;
+        line-height: 1.25;
+      }
+      main > p {
+        margin: 7px 0 26px;
+        color: #60647a;
+      }
+      input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      .modes,
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      label,
+      section,
+      aside {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 18px;
+        font-weight: 700;
+      }
+      label small {
+        display: block;
+        font-weight: 400;
+        margin-top: 3px;
+      }
+      svg {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        padding: 8px;
+        background: #ece8ff;
+        color: var(--v);
+      }
+      label:nth-child(2) svg {
+        background: #d9f5ee;
+        color: #147566;
+      }
+      label:last-child svg {
+        background: #ffefd6;
+        color: #955410;
+      }
+      #t:checked ~ .modes [for="t"],
+      #f:checked ~ .modes [for="f"],
+      #c:checked ~ .modes [for="c"] {
+        border-color: var(--v);
+        box-shadow: 0 0 0 1px var(--v);
+        background: #f1efff;
+      }
+      #t:focus-visible ~ .modes [for="t"],
+      #f:focus-visible ~ .modes [for="f"],
+      #c:focus-visible ~ .modes [for="c"] {
+        outline: 3px solid;
+        outline-offset: 4px;
+      }
+      .grid {
+        grid-template-columns: 2fr 3fr;
+        margin: 20px 0;
+      }
+      section {
+        min-width: 0;
+        overflow: hidden;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0;
+      }
+      .row {
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--line);
+        min-height: 70px;
+      }
+      textarea {
+        display: block;
+        background: transparent;
+        color: #494e64;
+        font: 16px/1.72 system-ui;
+        border: 0;
+        width: 100%;
+        padding: 22px;
+        resize: vertical;
+        height: 335px;
+      }
+      textarea:focus {
+        outline: 2px solid var(--v);
+        outline-offset: -3px;
+      }
+      article {
+        padding: 8px 26px;
+        font-size: 18px;
+        line-height: 1.75;
+        overflow-wrap: anywhere;
+        white-space: normal;
+        max-height: 65vh;
+        overflow: auto;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        display: flex;
+        gap: 16px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      li:last-child {
+        border: none;
+      }
+      li:before {
+        content: "";
+        background: #745cdc;
+        box-shadow: 0 0 0 5px #efecff;
+        width: 9px;
+        height: 9px;
+        border-radius: 100%;
+        margin: 11px 5px;
+        flex: none;
+      }
+      mark {
+        background: #bff1dd;
+        color: #173831;
+        border-radius: 4px;
+      }
+      #c:checked ~ .grid section:last-child {
+        background: #fff5df;
+      }
+      .comfort {
+        font: 19px/2 Arial;
+        letter-spacing: 0.065em;
+        word-spacing: 0.13em;
+      }
+      .t,
+      .f,
+      .c {
+        display: none;
+      }
+      #t:checked ~ * .t,
+      #f:checked ~ * .f,
+      #c:checked ~ * .c {
+        display: block;
+      }
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 26px;
+        padding: 24px;
+      }
+      meter {
+        width: 100%;
+        height: 18px;
+        accent-color: var(--v);
+      }
+      details {
+        margin: 20px 0 50px;
+        color: #555b74;
+      }
+      summary:hover,
+      button:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 760px) {
+        .grid,
+        aside {
+          grid-template-columns: 1fr;
+        }
+        .modes {
+          gap: 8px;
+        }
+        label {
+          flex-direction: column;
+          text-align: center;
+          padding: 12px 4px;
+          font-size: 14px;
+        }
+        label small {
+          display: none;
+        }
+        textarea {
+          height: 180px;
+        }
+        nav small {
+          font-size: 11px;
+        }
+        article {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <nav>
+        <strong>
+          <svg
+            viewBox="0 0 24 24"
+            style="background: #6049cf; color: white"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+          >
+            <circle cx="10" cy="10" r="8" />
+            <path d="M16 16L22 22M6 8H14M6 12H11" />
+          </svg>
+          FocusLens
+          <em>AI</em>
+        </strong>
+        <small>● &nbsp; Offline · CSS demo</small>
+      </nav>
+    </header>
+    <main>
+      <h1>Reading studio</h1>
+      <p>
+        Try each mode on the sample. You can paste text on the left, but the preview and scores stay
+        on the sample.
+      </p>
+
+      <form aria-label="Reading workspace">
+        <input type="radio" name="mode" id="t" checked />
+        <input type="radio" name="mode" id="f" />
+        <input type="radio" name="mode" id="c" />
+        <div class="modes">
+          <label for="t">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" />
+            </svg>
+            <span>
+              TL;DR
+              <small>Quick bullet points</small>
+            </span>
+          </label>
+          <label for="f">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6 M8 12h8M12 8v8" />
+            </svg>
+            <span>
+              ADHD Focus
+              <small>Bold reading anchors</small>
+            </span>
+          </label>
+          <label for="c">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 6Q7 3 2 5v14q5-2 10 1q5-3 10-1V5q-5-2-10 1v14" />
+            </svg>
+            <span>
+              Comfort
+              <small>Dyslexia-friendly spacing</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="grid">
+          <section>
+            <div class="row">
+              <h2>Original text</h2>
+              <button type="reset">Reset sample</button>
+            </div>
+            <textarea
+              aria-label="Original text"
+              spellcheck="false"
+              placeholder="Paste your text here…"
+            >
+When preparing for an examination, students often spend a considerable amount of time repeatedly reading the same material in a single sitting, which can make it feel familiar even when they are unable to recall it independently. To check what you remember, close the book after reading a short section and write down the main ideas in your own words. Compare your notes with the original passage to identify anything you missed or misunderstood. Review those points again the following day, then increase the time between reviews as you become more confident.</textarea>
+          </section>
+          <section>
+            <div class="row">
+              <h2>Sample preview</h2>
+              <small>
+                <em class="t">TL;DR</em>
+                <em class="f">ADHD Focus</em>
+                <em class="c">Comfort</em>
+              </small>
+            </div>
+            <article class="t summary">
+              <ul>
+                <li>Read a short section and close the book.</li>
+                <li>Write the main ideas from memory.</li>
+                <li>Check your notes against the passage.</li>
+                <li>Review gaps tomorrow, then space out later reviews.</li>
+              </ul>
+            </article>
+            <article class="f focus">
+              <p><b>Wh</b>en <b>prepa</b>ring for an <b>examin</b>ation, <b>stud</b>ents <b>oft</b>en <b>spe</b>nd a <b>consid</b>erable <b>amo</b>unt of <b>ti</b>me <b>repea</b>tedly <b>read</b>ing the <b>sa</b>me <b>mate</b>rial in a <b>sin</b>gle <b>sitt</b>ing, <b>whi</b>ch can <b>ma</b>ke it <b>fe</b>el <b>fami</b>liar <b>ev</b>en <b>wh</b>en <b>th</b>ey are <b>una</b>ble to <b>rec</b>all it <b>indepen</b>dently.</p>
+              <p>To <b>che</b>ck <b>wh</b>at you <b>reme</b>mber, <mark><b>clo</b>se the <b>bo</b>ok</mark> <b>aft</b>er <b>read</b>ing a <b>sho</b>rt <b>sect</b>ion and <b>wri</b>te <b>do</b>wn the <b>ma</b>in <b>ide</b>as in <b>yo</b>ur own <b>wor</b>ds.</p>
+              <p><mark><b>Comp</b>are <b>yo</b>ur <b>not</b>es</mark> <b>wi</b>th the <b>orig</b>inal <b>pass</b>age to <b>iden</b>tify <b>anyt</b>hing you <b>mis</b>sed or <b>misunde</b>rstood.</p>
+              <p><mark><b>Rev</b>iew <b>tho</b>se <b>poi</b>nts</mark> <b>aga</b>in the <b>follo</b>wing day, <b>th</b>en <b>incr</b>ease the <b>ti</b>me <b>betw</b>een <b>revi</b>ews as you <b>bec</b>ome <b>mo</b>re <b>confi</b>dent.</p>
+            </article>
+            <article class="c comfort">
+              <p>
+                When preparing for an examination, students often spend a considerable amount of
+                time repeatedly reading the same material in a single sitting, which can make it
+                feel familiar even when they are unable to recall it independently.
+              </p>
+              <p>
+                To check what you remember, close the book after reading a short section and write
+                down the main ideas in your own words.
+              </p>
+              <p>
+                Compare your notes with the original passage to identify anything you missed or
+                misunderstood.
+              </p>
+              <p>
+                Review those points again the following day, then increase the time between reviews
+                as you become more confident.
+              </p>
+            </article>
+          </section>
+        </div>
+
+
+        <aside aria-label="Reading statistics">
+          <div>
+            <h2>Reading load</h2>
+            <small>Sample · Estimate</small>
+          </div>
+          <div>
+            <small>Reading time</small>
+            <strong id="time">
+              28 sec →
+              <span class="t">8 sec</span>
+              <span class="f">28 sec</span>
+              <span class="c">28 sec</span>
+            </strong>
+          </div>
+          <div>
+            <small id="score">
+              <span class="t">30/100 · 70% fewer words</span>
+              <span class="f">100/100 · Full text</span>
+              <span class="c">100/100 · Full text</span>
+            </small>
+            <meter
+              aria-label="Words retained"
+              class="t"
+              max="100"
+              value="30.434782608695652"
+            ></meter>
+            <meter aria-label="Words retained" class="f" value="1"></meter>
+            <meter aria-label="Words retained" class="c" value="1"></meter>
+          </div>
+        </aside>
+      </form>
+      <details>
+        <summary>How does the score work?</summary>
+        Original text starts at 100. The score shows the percentage of words retained. Time assumes
+        200 words per minute. These estimates measure length only. They cannot predict comprehension
+        or cognitive effort. All three previews are prepared examples.
+      </details>
+    </main>
+  </body>
+</html>
